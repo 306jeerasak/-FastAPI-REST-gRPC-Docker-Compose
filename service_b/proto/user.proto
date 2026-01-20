@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package user;
+
+// Request from client
+message UserRequest {
+  int32 user_id = 1;
+}
+
+// Response from server
+message UserReply {
+  int32 user_id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+// gRPC Service
+service UserService {
+  rpc GetUser (UserRequest) returns (UserReply);
+}
